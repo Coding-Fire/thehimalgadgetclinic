@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Himal Gadget Clinic — Tempered Glass Compatibility Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-block">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+            <path d="M10 5h4"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">The Himal Gadget Clinic</h1>
+          <p class="brand-subtitle">Tempered Glass Cross-Compatibility Guide (Tamper Finder)</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="openAddModalBtn" class="btn btn-secondary" type="button">
+          <span aria-hidden="true">+</span> Add Phone
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero / Search Section -->
+    <section class="search-panel" aria-label="Search tempered glass compatibility">
+      <div class="search-header">
+        <h2>Kun phone ma kun tamper milcha?</h2>
+        <p>Search any phone model, brand, or glass code (e.g. <strong>Redmi Note 12</strong>, <strong>iPhone 13</strong>, <strong>A14</strong>, <strong>6.67"</strong>) to see all cross-compatible models.</p>
+      </div>
+
+      <form id="searchForm" class="search-bar-wrap" role="search">
+        <div class="search-input-box">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search phone model, brand, or code (e.g. Galaxy A14, Redmi 9A, iPhone 15)..."
+            autocomplete="off"
+            aria-label="Search phone model or tempered glass code"
+          />
+          <button id="clearSearchBtn" class="clear-btn hidden" type="button" aria-label="Clear search" title="Clear search">
+            ✕
+          </button>
+        </div>
+        <button id="searchBtn" class="btn btn-primary search-submit-btn" type="submit">
+          Search
+        </button>
+      </form>
+
+      <div class="quick-tags" aria-label="Popular searches">
+        <span class="quick-label">Quick:</span>
+        <button type="button" class="quick-chip" data-query="Note 9 Pro">Note 9 Pro</button>
+        <button type="button" class="quick-chip" data-query="iPhone 13">iPhone 13</button>
+        <button type="button" class="quick-chip" data-query="Redmi Note 12">Redmi Note 12</button>
+        <button type="button" class="quick-chip" data-query="Galaxy A14">Galaxy A14</button>
+        <button type="button" class="quick-chip" data-query="Realme C55">Realme C55</button>
+        <button type="button" class="quick-chip" data-query="Curved">Curved (UV)</button>
+      </div>
+    </section>
+
+    <!-- Search Status Line -->
+    <div class="search-status-row">
+      <div id="statsSummary" class="stats-summary" aria-live="polite">
+        Showing all tempered glass groups — type any phone model above to filter
+      </div>
+    </div>
+
+    <!-- Direct Answer Banner (shown on search) -->
+    <section id="directAnswerEl" class="direct-answer-banner hidden" aria-live="polite"></section>
+
+    <!-- Results Grid -->
+    <section id="resultsGrid" class="results-grid" aria-label="Compatibility results">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="empty-state hidden" aria-live="polite">
+      <div class="empty-icon" aria-hidden="true">🔍</div>
+      <h3>No matching phone or tempered glass found</h3>
+      <p>Try searching with a shorter model name (e.g. <strong>A14</strong>, <strong>Note 11</strong>, <strong>Y21</strong>) or add it to your shop's custom list.</p>
+      <div class="empty-actions">
+        <button id="resetFiltersBtn" class="btn btn-secondary" type="button">Reset Search &amp; Filters</button>
+        <button id="emptyAddBtn" class="btn btn-primary" type="button">+ Add Custom Phone</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>The Himal Gadget Clinic</strong> — Built for fast mobile repair &amp; accessories counter lookup.</p>
+      <p class="footer-note">Tip: Always double-check camera cutout &amp; earpiece speaker position before peeling the glass backing.</p>
+    </div>
+  </footer>
+
+  <!-- Add Custom Phone Modal -->
+  <div id="addModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="addModalTitle">Add Phone to Compatibility List</h3>
+        <button id="closeModalBtn" class="icon-close-btn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <form id="addPhoneForm" class="modal-form">
+        <div class="form-field">
+          <label for="customGroupSelect">Compatibility Group</label>
+          <select id="customGroupSelect" required>
+            <!-- Populated by JS -->
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="customBrandInput">Brand</label>
+            <input id="customBrandInput" type="text" placeholder="e.g. Samsung, Xiaomi, Vivo" required />
+          </div>
+          <div class="form-field">
+            <label for="customFitSelect">Fit Type</label>
+            <select id="customFitSelect">
+              <option value="Exact Fit">Exact Fit</option>
+              <option value="Near Fit">Near Fit</option>
+              <option value="Not Compatible">Not Compatible</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="customModelInput">Phone Model Name</label>
+          <input id="customModelInput" type="text" placeholder="e.g. Redmi Note 13 Pro 4G" required />
+        </div>
+
+        <div class="form-field">
+          <label for="customNoteInput">Shop Note / Stock Code (Optional)</label>
+          <input id="customNoteInput" type="text" placeholder="e.g. Box #12, use 6.67 clear glass" />
+        </div>
+
+        <div class="modal-actions">
+          <button id="cancelModalBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Phone</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Glass Preview Zoom Modal -->
+  <div id="glassModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="glassModalTitle">
+    <div class="modal-card glass-modal-card">
+      <div class="modal-header">
+        <h3 id="glassModalTitle">Tempered Glass Preview</h3>
+        <button id="closeGlassModalBtn" class="icon-close-btn" type="button" aria-label="Close preview">✕</button>
+      </div>
+      <div id="glassModalBody" class="glass-modal-body">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="glassImages.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
